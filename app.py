@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template, request
 import numpy as np
 import pickle
@@ -10,7 +9,7 @@ encoders = pickle.load(open('label_encoders.pkl', 'rb'))
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', prediction=None, soil="", crop="")
 
 @app.route('/predict', methods=['POST'])
 def predict():
@@ -25,11 +24,22 @@ def predict():
     p = float(data['phosphorous'])
     k = float(data['potassium'])
 
-    input_features = np.array([[temp, hum, moisture, soil, crop, n, k, p]])
+    input_features = np.array([[temp, hum, moisture, soil, crop, n, p, k]])
     pred = model.predict(input_features)[0]
     fertilizer = encoders['Fertilizer Name'].inverse_transform([pred])[0]
 
-    return render_template('index.html', prediction=fertilizer)
+    return render_template(
+        'index.html',
+        prediction=fertilizer,
+        soil=data['soil'],
+        crop=data['crop'],
+        temperature=data['temperature'],
+        humidity=data['humidity'],
+        moisture=data['moisture'],
+        nitrogen=data['nitrogen'],
+        phosphorous=data['phosphorous'],
+        potassium=data['potassium']
+    )
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Fertilizer Recommendation</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
   <div class="container">
     <h1>Fertilizer Recommendation System</h1>
@@ -18,7 +20,7 @@
       <label>Moisture (%):</label>
       <input type="number" name="moisture" required value="{{ request.form.moisture or '' }}">
 
-      <label>Soil Type:</label>
+      <!-- <label>Soil Type:</label>
       <select name="soil">
         {% for s in ['Sandy', 'Loamy', 'Black', 'Red', 'Clayey'] %}
           <option value="{{ s }}" {% if request.form.soil == s %}selected{% endif %}>{{ s }}</option>
@@ -30,8 +32,22 @@
         {% for c in ['Maize', 'Sugarcane', 'Cotton', 'Paddy', 'Barley', 'Wheat', 'Millets', 'Oil seeds', 'Pulses', 'Ground Nuts', 'Tobacco'] %}
           <option value="{{ c }}" {% if request.form.crop == c %}selected{% endif %}>{{ c }}</option>
         {% endfor %}
+      </select> -->
+
+      <label>Soil Type:</label>
+      <select name="soil">
+        {% for s in ['Sandy', 'Loamy', 'Black', 'Red', 'Clayey'] %}
+        <option value="{{ s }}" {% if soil==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
       </select>
 
+      <label>Crop Type:</label>
+      <select name="crop">
+        {% for c in ['Maize', 'Sugarcane', 'Cotton', 'Paddy', 'Barley', 'Wheat', 'Millets', 'Oil seeds', 'Pulses',
+        'Ground Nuts', 'Tobacco'] %}
+        <option value="{{ c }}" {% if crop==c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
       <label>Nitrogen (N):</label>
       <input type="number" name="nitrogen" required value="{{ request.form.nitrogen or '' }}">
 
@@ -49,4 +65,5 @@
     {% endif %}
   </div>
 </body>
+
 </html>
